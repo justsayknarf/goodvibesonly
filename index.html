@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Good Vibes Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        /* Initial State - Button Screen */
+        #button-screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: opacity 0.5s;
+        }
+
+        #generate-btn {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+            letter-spacing: 2px;
+        }
+
+        #generate-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 50px rgba(255, 0, 0, 0.4);
+        }
+
+        #generate-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Loading Screen */
+        #loading-screen {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .loading-text {
+            color: white;
+            font-size: 28px;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .loading-bar-container {
+            width: 400px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .loading-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00ff88, #00ccff, #ff00ff);
+            background-size: 200% 100%;
+            animation: loadingAnimation 2s ease-in-out, shimmer 1s infinite;
+            border-radius: 15px;
+        }
+
+        @keyframes loadingAnimation {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 200% 0%; }
+        }
+
+        /* Good Vibes Screen */
+        #vibes-screen {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3, #54a0ff);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 50% 50%; }
+            50% { background-position: 100% 50%; }
+            75% { background-position: 50% 100%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .vibes-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .main-message {
+            font-size: 72px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            animation: bounce 1s ease infinite;
+            margin-bottom: 30px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
+        }
+
+        .affirmation {
+            font-size: 28px;
+            color: white;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+            animation: fadeInOut 3s ease infinite;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        /* Dancing Elements */
+        .dancing-emoji {
+            position: absolute;
+            font-size: 60px;
+            animation: dance 2s ease-in-out infinite;
+            filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.3));
+        }
+
+        @keyframes dance {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-30px) rotate(-10deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        /* Floating Particles */
+        .particle {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: white;
+            opacity: 0.8;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(-100px) translateX(50px) scale(1.5);
+                opacity: 0.4;
+            }
+        }
+
+        /* Pulse Circles */
+        .pulse-circle {
+            position: absolute;
+            border-radius: 50%;
+            border: 3px solid white;
+            opacity: 0;
+            animation: pulse 3s ease-out infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0);
+                opacity: 0.8;
+            }
+            100% {
+                transform: scale(3);
+                opacity: 0;
+            }
+        }
+
+        /* Reset Button */
+        .reset-btn {
+            position: absolute;
+            bottom: 40px;
+            padding: 15px 40px;
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            border: 2px solid white;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            z-index: 20;
+        }
+
+        .reset-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(1.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            #generate-btn {
+                width: 200px;
+                height: 200px;
+                font-size: 24px;
+            }
+
+            .loading-bar-container {
+                width: 300px;
+            }
+
+            .main-message {
+                font-size: 48px;
+            }
+
+            .affirmation {
+                font-size: 20px;
+            }
+
+            .dancing-emoji {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Button Screen -->
+    <div id="button-screen">
+        <button id="generate-btn">GENERATE</button>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-text">Generating Good Vibes...</div>
+        <div class="loading-bar-container">
+            <div class="loading-bar"></div>
+        </div>
+    </div>
+
+    <!-- Good Vibes Screen -->
+    <div id="vibes-screen">
+        <div class="vibes-content">
+            <div class="main-message">✨ GOOD VIBES ✨</div>
+            <div class="affirmation" id="affirmation"></div>
+        </div>
+        <button class="reset-btn" onclick="resetApp()">Generate Again</button>
+    </div>
+
+    <script>
+        const affirmations = [
+            "You are absolutely amazing! 🌟",
+            "Today is going to be fantastic! 🎉",
+            "You've got this! 💪",
+            "Spread love and positivity! ❤️",
+            "Your smile lights up the world! 😊",
+            "You are worthy of all good things! 🌈",
+            "Keep shining, superstar! ⭐",
+            "You make the world a better place! 🌍",
+            "Believe in yourself! You're incredible! 🚀",
+            "Good vibes only! ✌️"
+        ];
+
+        const emojis = ['🎉', '✨', '🌟', '💫', '⭐', '🌈', '💖', '🎊', '🦄', '🎨', '🌺', '🌸', '🎭', '🎪', '🎡'];
+
+        document.getElementById('generate-btn').addEventListener('click', function() {
+            // Hide button screen
+            document.getElementById('button-screen').style.display = 'none';
+            
+            // Show loading screen
+            document.getElementById('loading-screen').style.display = 'flex';
+
+            // After 2 seconds, show the vibes screen
+            setTimeout(() => {
+                document.getElementById('loading-screen').style.display = 'none';
+                document.getElementById('vibes-screen').style.display = 'block';
+                startGoodVibes();
+            }, 2000);
+        });
+
+        function startGoodVibes() {
+            const vibesScreen = document.getElementById('vibes-screen');
+            
+            // Create dancing emojis
+            for (let i = 0; i < 15; i++) {
+                createDancingEmoji(vibesScreen);
+            }
+
+            // Create floating particles
+            for (let i = 0; i < 30; i++) {
+                createParticle(vibesScreen);
+            }
+
+            // Create pulse circles
+            setInterval(() => {
+                createPulseCircle(vibesScreen);
+            }, 1000);
+
+            // Rotate affirmations
+            rotateAffirmations();
+        }
+
+        function createDancingEmoji(container) {
+            const emoji = document.createElement('div');
+            emoji.className = 'dancing-emoji';
+            emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = Math.random() * 90 + '%';
+            emoji.style.top = Math.random() * 80 + '%';
+            emoji.style.animationDelay = Math.random() * 2 + 's';
+            emoji.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+            container.appendChild(emoji);
+        }
+
+        function createParticle(container) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 4 + 's';
+            particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            
+            // Random colors
+            const colors = ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#54a0ff', '#00d2d3'];
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            
+            container.appendChild(particle);
+        }
+
+        function createPulseCircle(container) {
+            const circle = document.createElement('div');
+            circle.className = 'pulse-circle';
+            const size = Math.random() * 100 + 50;
+            circle.style.width = size + 'px';
+            circle.style.height = size + 'px';
+            circle.style.left = Math.random() * 100 + '%';
+            circle.style.top = Math.random() * 100 + '%';
+            
+            container.appendChild(circle);
+
+            // Remove after animation
+            setTimeout(() => {
+                circle.remove();
+            }, 3000);
+        }
+
+        function rotateAffirmations() {
+            const affirmationElement = document.getElementById('affirmation');
+            let index = 0;
+            
+            function showNextAffirmation() {
+                affirmationElement.textContent = affirmations[index];
+                index = (index + 1) % affirmations.length;
+            }
+
+            showNextAffirmation();
+            setInterval(showNextAffirmation, 3000);
+        }
+
+        function resetApp() {
+            // Clear vibes screen
+            const vibesScreen = document.getElementById('vibes-screen');
+            vibesScreen.style.display = 'none';
+            
+            // Remove all dynamic elements
+            document.querySelectorAll('.dancing-emoji, .particle, .pulse-circle').forEach(el => el.remove());
+            
+            // Show button screen again
+            document.getElementById('button-screen').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
