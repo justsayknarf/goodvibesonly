@@ -250,6 +250,317 @@
             transform: scale(1.05);
         }
 
+        /* Stats Panel */
+        #stats-panel {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        #title-display {
+            text-align: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            animation: titleGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { box-shadow: 0 0 10px rgba(102, 126, 234, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(102, 126, 234, 0.8); }
+        }
+
+        .title-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .title-text {
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .stat-item {
+            flex: 1;
+            text-align: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .level-progress-container {
+            position: relative;
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 30px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .level-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff88, #00ccff);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .level-progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #333;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .achievements-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .achievements-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Achievements Panel */
+        .achievements-panel {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s;
+        }
+
+        .achievements-panel.show {
+            opacity: 1;
+            pointer-events: all;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .achievements-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .achievements-header h2 {
+            margin: 0;
+            color: #333;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+            padding: 5px 10px;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        .achievements-list {
+            padding: 20px;
+            max-height: calc(80vh - 100px);
+            overflow-y: auto;
+        }
+
+        .achievement-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .achievement-item.unlocked {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
+            border: 2px solid #4CAF50;
+        }
+
+        .achievement-item.locked {
+            background: #f5f5f5;
+            border: 2px solid #ddd;
+            opacity: 0.6;
+        }
+
+        .achievement-badge {
+            font-size: 40px;
+            margin-right: 15px;
+        }
+
+        .achievement-info {
+            flex: 1;
+        }
+
+        .achievement-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .achievement-desc {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Achievement Notification */
+        .achievement-notification {
+            position: fixed;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 300;
+            transition: top 0.5s ease;
+        }
+
+        .achievement-notification.show {
+            top: 200px;
+        }
+
+        .achievement-notification-content {
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+
+        .achievement-notification-badge {
+            font-size: 50px;
+            margin-right: 20px;
+            animation: notificationBounce 0.5s ease infinite;
+        }
+
+        @keyframes notificationBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .achievement-notification-title {
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            opacity: 0.9;
+        }
+
+        .achievement-notification-name {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .achievement-notification-reward {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Level Up Notification */
+        .level-up-notification {
+            position: fixed;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            padding: 30px 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            z-index: 300;
+            transition: top 0.5s ease;
+            text-align: center;
+        }
+
+        .level-up-notification.show {
+            top: 150px;
+        }
+
+        .level-up-content {
+            color: white;
+        }
+
+        .level-up-title {
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+
+        .level-up-level {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .level-up-bonus {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             #generate-btn {
@@ -273,10 +584,91 @@
             .dancing-emoji {
                 font-size: 40px;
             }
+
+            #stats-panel {
+                top: 10px;
+                left: 10px;
+                right: 10px;
+                padding: 15px;
+            }
+
+            .stats-row {
+                gap: 8px;
+            }
+
+            .stat-item {
+                padding: 8px;
+            }
+
+            .stat-value {
+                font-size: 18px;
+            }
+
+            .title-text {
+                font-size: 16px;
+            }
+
+            .achievement-notification,
+            .level-up-notification {
+                padding: 15px 20px;
+            }
+
+            .achievement-notification-badge {
+                font-size: 35px;
+                margin-right: 15px;
+            }
+
+            .achievement-notification-name {
+                font-size: 18px;
+            }
+
+            .level-up-level {
+                font-size: 36px;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- Stats Display -->
+    <div id="stats-panel">
+        <div id="title-display" style="display: none;">
+            <div class="title-label">Title:</div>
+            <div id="current-title" class="title-text"></div>
+        </div>
+        <div class="stats-row">
+            <div class="stat-item">
+                <div class="stat-label">Level</div>
+                <div class="stat-value" id="level-display">1</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Total Vibes</div>
+                <div class="stat-value" id="vibes-count">0</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Vibes/Click</div>
+                <div class="stat-value" id="vibes-per-click">1</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Clicks</div>
+                <div class="stat-value" id="click-count">0</div>
+            </div>
+        </div>
+        <div class="level-progress-container">
+            <div class="level-progress-bar" id="level-progress"></div>
+            <div class="level-progress-text" id="progress-text">0/50 vibes</div>
+        </div>
+        <button class="achievements-btn" onclick="toggleAchievements()">🏆 Achievements</button>
+    </div>
+
+    <!-- Achievements Panel -->
+    <div id="achievements-panel" class="achievements-panel">
+        <div class="achievements-header">
+            <h2>Achievements</h2>
+            <button class="close-btn" onclick="toggleAchievements()">✕</button>
+        </div>
+        <div id="achievements-list" class="achievements-list"></div>
+    </div>
+
     <!-- Button Screen -->
     <div id="button-screen">
         <button id="generate-btn">GENERATE</button>
@@ -315,7 +707,191 @@
 
         const emojis = ['🎉', '✨', '🌟', '💫', '⭐', '🌈', '💖', '🎊', '🦄', '🎨', '🌺', '🌸', '🎭', '🎪', '🎡'];
 
+        // Game State
+        let gameState = {
+            totalVibes: 0,
+            level: 1,
+            clickCount: 0,
+            achievements: [],
+            currentTitle: null
+        };
+
+        // Achievements Configuration
+        const ACHIEVEMENTS = [
+            { id: 'first_click', name: 'First Steps', description: 'Generate your first vibe', requirement: 1, badge: '🌱', title: 'Vibe Starter' },
+            { id: 'enthusiast', name: 'Vibe Enthusiast', description: 'Generate 10 vibes', requirement: 10, badge: '✨', title: 'Vibe Enthusiast' },
+            { id: 'dedicated', name: 'Vibe Devotee', description: 'Generate 25 vibes', requirement: 25, badge: '🌟', title: 'Vibe Devotee' },
+            { id: 'expert', name: 'Vibe Master', description: 'Generate 50 vibes', requirement: 50, badge: '💫', title: 'Vibe Master' },
+            { id: 'legend', name: 'Vibe Legend', description: 'Generate 100 vibes', requirement: 100, badge: '👑', title: 'Vibe Legend' },
+            { id: 'titan', name: 'Vibe Titan', description: 'Generate 250 vibes', requirement: 250, badge: '🏆', title: 'Vibe Titan' },
+            { id: 'deity', name: 'Vibe Deity', description: 'Generate 500 vibes', requirement: 500, badge: '💎', title: 'Vibe Deity' },
+            { id: 'transcendent', name: 'Vibe Transcendent', description: 'Generate 1000 vibes', requirement: 1000, badge: '🌌', title: 'Vibe Transcendent' },
+            { id: 'eternal', name: 'Eternal Vibe Lord', description: 'Generate 2500 vibes', requirement: 2500, badge: '⚡', title: 'Eternal Vibe Lord' },
+            { id: 'omnipotent', name: 'Omnipotent Vibe Being', description: 'Generate 5000 vibes', requirement: 5000, badge: '🔮', title: 'Omnipotent Vibe Being' }
+        ];
+
+        // Level system - vibes per click increases with level
+        function getVibesPerClick(level) {
+            return Math.floor(1 + (level - 1) * 0.5); // Increases by 0.5 per level
+        }
+
+        function getLevelFromVibes(vibes) {
+            // Level formula: level = floor(vibes / 50) + 1
+            return Math.floor(vibes / 50) + 1;
+        }
+
+        function getVibesForNextLevel(currentLevel) {
+            return currentLevel * 50;
+        }
+
+        // Load game state from localStorage
+        function loadGameState() {
+            const saved = localStorage.getItem('goodVibesGameState');
+            if (saved) {
+                gameState = JSON.parse(saved);
+            }
+            updateStatsDisplay();
+        }
+
+        // Save game state to localStorage
+        function saveGameState() {
+            localStorage.setItem('goodVibesGameState', JSON.stringify(gameState));
+        }
+
+        // Check for achievements
+        function checkAchievements() {
+            const newAchievements = [];
+            ACHIEVEMENTS.forEach(achievement => {
+                if (gameState.clickCount >= achievement.requirement && !gameState.achievements.includes(achievement.id)) {
+                    gameState.achievements.push(achievement.id);
+                    newAchievements.push(achievement);
+                    gameState.currentTitle = achievement.title;
+                }
+            });
+            return newAchievements;
+        }
+
+        // Update stats display
+        function updateStatsDisplay() {
+            document.getElementById('level-display').textContent = gameState.level;
+            document.getElementById('vibes-count').textContent = gameState.totalVibes;
+            document.getElementById('vibes-per-click').textContent = getVibesPerClick(gameState.level);
+            document.getElementById('click-count').textContent = gameState.clickCount;
+            
+            // Update progress bar
+            const nextLevelVibes = getVibesForNextLevel(gameState.level);
+            const currentLevelVibes = (gameState.level - 1) * 50;
+            const progress = ((gameState.totalVibes - currentLevelVibes) / (nextLevelVibes - currentLevelVibes)) * 100;
+            document.getElementById('level-progress').style.width = Math.min(progress, 100) + '%';
+            document.getElementById('progress-text').textContent = `${gameState.totalVibes}/${nextLevelVibes} vibes`;
+            
+            // Update title display
+            if (gameState.currentTitle) {
+                document.getElementById('current-title').textContent = gameState.currentTitle;
+                document.getElementById('title-display').style.display = 'block';
+            }
+            
+            // Update achievements display
+            updateAchievementsDisplay();
+        }
+
+        // Update achievements display
+        function updateAchievementsDisplay() {
+            const container = document.getElementById('achievements-list');
+            container.innerHTML = '';
+            
+            ACHIEVEMENTS.forEach(achievement => {
+                const unlocked = gameState.achievements.includes(achievement.id);
+                const achDiv = document.createElement('div');
+                achDiv.className = 'achievement-item ' + (unlocked ? 'unlocked' : 'locked');
+                achDiv.innerHTML = `
+                    <div class="achievement-badge">${unlocked ? achievement.badge : '🔒'}</div>
+                    <div class="achievement-info">
+                        <div class="achievement-name">${achievement.name}</div>
+                        <div class="achievement-desc">${achievement.description}</div>
+                    </div>
+                `;
+                container.appendChild(achDiv);
+            });
+        }
+
+        // Show achievement notification
+        function showAchievementNotification(achievement) {
+            const notification = document.createElement('div');
+            notification.className = 'achievement-notification';
+            notification.innerHTML = `
+                <div class="achievement-notification-content">
+                    <div class="achievement-notification-badge">${achievement.badge}</div>
+                    <div class="achievement-notification-text">
+                        <div class="achievement-notification-title">Achievement Unlocked!</div>
+                        <div class="achievement-notification-name">${achievement.name}</div>
+                        <div class="achievement-notification-reward">New Title: ${achievement.title}</div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 500);
+            }, 4000);
+        }
+
+        // Show level up notification
+        function showLevelUpNotification(newLevel) {
+            const notification = document.createElement('div');
+            notification.className = 'level-up-notification';
+            notification.innerHTML = `
+                <div class="level-up-content">
+                    <div class="level-up-title">LEVEL UP!</div>
+                    <div class="level-up-level">Level ${newLevel}</div>
+                    <div class="level-up-bonus">+${getVibesPerClick(newLevel) - getVibesPerClick(newLevel - 1)} vibes per click!</div>
+                </div>
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 500);
+            }, 3000);
+        }
+
+        // Initialize game on load
+        loadGameState();
+
         document.getElementById('generate-btn').addEventListener('click', function() {
+            // Update game state
+            const oldLevel = gameState.level;
+            const vibesGained = getVibesPerClick(gameState.level);
+            gameState.clickCount++;
+            gameState.totalVibes += vibesGained;
+            gameState.level = getLevelFromVibes(gameState.totalVibes);
+            
+            // Check for level up
+            if (gameState.level > oldLevel) {
+                setTimeout(() => showLevelUpNotification(gameState.level), 2500);
+            }
+            
+            // Check for new achievements
+            const newAchievements = checkAchievements();
+            if (newAchievements.length > 0) {
+                newAchievements.forEach((achievement, index) => {
+                    setTimeout(() => showAchievementNotification(achievement), 3000 + (index * 500));
+                });
+            }
+            
+            // Save state
+            saveGameState();
+            updateStatsDisplay();
+            
             // Hide button screen
             document.getElementById('button-screen').style.display = 'none';
             
@@ -418,6 +994,15 @@
             
             // Show button screen again
             document.getElementById('button-screen').style.display = 'flex';
+            
+            // Update stats display
+            updateStatsDisplay();
+        }
+        
+        // Toggle achievements panel
+        function toggleAchievements() {
+            const panel = document.getElementById('achievements-panel');
+            panel.classList.toggle('show');
         }
     </script>
 </body>
