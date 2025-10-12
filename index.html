@@ -250,6 +250,53 @@
             transform: scale(1.05);
         }
 
+        /* Vibe Counter */
+        .vibe-counter {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border: 3px solid white;
+            border-radius: 20px;
+            padding: 15px 30px;
+            z-index: 20;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .counter-label {
+            font-size: 14px;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .counter-value {
+            font-size: 42px;
+            color: white;
+            font-weight: bold;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            transition: transform 0.2s ease;
+        }
+
+        /* Click hint */
+        .click-hint {
+            position: absolute;
+            bottom: 100px;
+            font-size: 18px;
+            color: white;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            animation: fadeInOut 2s ease infinite;
+            z-index: 20;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 10px 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             #generate-btn {
@@ -292,10 +339,15 @@
 
     <!-- Good Vibes Screen -->
     <div id="vibes-screen">
+        <div class="vibe-counter">
+            <div class="counter-label">Vibes Generated</div>
+            <div class="counter-value" id="vibe-count">0</div>
+        </div>
         <div class="vibes-content">
             <div class="main-message">✨ GOOD VIBES ✨</div>
             <div class="affirmation" id="affirmation"></div>
         </div>
+        <div class="click-hint">👆 Click anywhere to generate more vibes!</div>
         <button class="reset-btn" onclick="resetApp()">Generate Again</button>
     </div>
 
@@ -315,6 +367,8 @@
 
         const emojis = ['🎉', '✨', '🌟', '💫', '⭐', '🌈', '💖', '🎊', '🦄', '🎨', '🌺', '🌸', '🎭', '🎪', '🎡'];
 
+        let vibeCount = 0;
+
         document.getElementById('generate-btn').addEventListener('click', function() {
             // Hide button screen
             document.getElementById('button-screen').style.display = 'none';
@@ -333,6 +387,10 @@
         function startGoodVibes() {
             const vibesScreen = document.getElementById('vibes-screen');
             
+            // Increment and update counter
+            vibeCount++;
+            updateCounter();
+            
             // Create dancing emojis
             for (let i = 0; i < 15; i++) {
                 createDancingEmoji(vibesScreen);
@@ -343,13 +401,67 @@
                 createParticle(vibesScreen);
             }
 
-            // Create pulse circles
-            setInterval(() => {
-                createPulseCircle(vibesScreen);
-            }, 1000);
+            // Create pulse circles (only set up interval once)
+            if (!vibesScreen.dataset.pulsing) {
+                vibesScreen.dataset.pulsing = 'true';
+                setInterval(() => {
+                    createPulseCircle(vibesScreen);
+                }, 1000);
+            }
 
-            // Rotate affirmations
-            rotateAffirmations();
+            // Rotate affirmations (only set up once)
+            if (!vibesScreen.dataset.rotating) {
+                vibesScreen.dataset.rotating = 'true';
+                rotateAffirmations();
+            }
+
+            // Add click event to generate more vibes
+            if (!vibesScreen.dataset.clickable) {
+                vibesScreen.dataset.clickable = 'true';
+                vibesScreen.addEventListener('click', function(e) {
+                    // Don't trigger on reset button clicks
+                    if (e.target.classList.contains('reset-btn')) {
+                        return;
+                    }
+                    generateMoreVibes();
+                });
+            }
+        }
+
+        function generateMoreVibes() {
+            const vibesScreen = document.getElementById('vibes-screen');
+            
+            // Increment counter
+            vibeCount++;
+            updateCounter();
+            
+            // Create additional dancing emojis
+            for (let i = 0; i < 5; i++) {
+                createDancingEmoji(vibesScreen);
+            }
+
+            // Create additional floating particles
+            for (let i = 0; i < 10; i++) {
+                createParticle(vibesScreen);
+            }
+
+            // Create a few pulse circles for immediate feedback
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    createPulseCircle(vibesScreen);
+                }, i * 100);
+            }
+        }
+
+        function updateCounter() {
+            const counterElement = document.getElementById('vibe-count');
+            counterElement.textContent = vibeCount;
+            
+            // Add a little animation to the counter
+            counterElement.style.transform = 'scale(1.3)';
+            setTimeout(() => {
+                counterElement.style.transform = 'scale(1)';
+            }, 200);
         }
 
         function createDancingEmoji(container) {
@@ -415,6 +527,15 @@
             
             // Remove all dynamic elements
             document.querySelectorAll('.dancing-emoji, .particle, .pulse-circle').forEach(el => el.remove());
+            
+            // Reset counter
+            vibeCount = 0;
+            document.getElementById('vibe-count').textContent = '0';
+            
+            // Reset screen flags
+            delete vibesScreen.dataset.pulsing;
+            delete vibesScreen.dataset.rotating;
+            delete vibesScreen.dataset.clickable;
             
             // Show button screen again
             document.getElementById('button-screen').style.display = 'flex';
