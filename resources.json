@@ -1,0 +1,22 @@
+{
+  "goodVibes": [
+    {
+      "id": "c198",
+      "message": "Every day is a fresh start",
+      "category": "motivation",
+      "author": "unknown"
+    },
+    {
+      "id": "001",
+      "message": "Believe in yourself",
+      "category": "inspiration",
+      "author": "unknown"
+    },
+    {
+      "id": "002",
+      "message": "You are capable of amazing things",
+      "category": "motivation",
+      "author": "unknown"
+    }
+  ]
+}
