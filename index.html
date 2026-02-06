@@ -314,6 +314,10 @@
         ];
 
         const emojis = ['🎉', '✨', '🌟', '💫', '⭐', '🌈', '💖', '🎊', '🦄', '🎨', '🌺', '🌸', '🎭', '🎪', '🎡'];
+        
+        // Store interval IDs for cleanup
+        let pulseInterval = null;
+        let affirmationInterval = null;
 
         document.getElementById('generate-btn').addEventListener('click', function() {
             // Hide button screen
@@ -344,7 +348,7 @@
             }
 
             // Create pulse circles
-            setInterval(() => {
+            pulseInterval = setInterval(() => {
                 createPulseCircle(vibesScreen);
             }, 1000);
 
@@ -405,10 +409,20 @@
             }
 
             showNextAffirmation();
-            setInterval(showNextAffirmation, 3000);
+            affirmationInterval = setInterval(showNextAffirmation, 3000);
         }
 
         function resetApp() {
+            // Clear all intervals to prevent memory leaks
+            if (pulseInterval) {
+                clearInterval(pulseInterval);
+                pulseInterval = null;
+            }
+            if (affirmationInterval) {
+                clearInterval(affirmationInterval);
+                affirmationInterval = null;
+            }
+            
             // Clear vibes screen
             const vibesScreen = document.getElementById('vibes-screen');
             vibesScreen.style.display = 'none';
