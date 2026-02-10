@@ -315,6 +315,10 @@
 
         const emojis = ['🎉', '✨', '🌟', '💫', '⭐', '🌈', '💖', '🎊', '🦄', '🎨', '🌺', '🌸', '🎭', '🎪', '🎡'];
 
+        // Store intervals so we can clear them on reset
+        let pulseInterval = null;
+        let affirmationInterval = null;
+
         document.getElementById('generate-btn').addEventListener('click', function() {
             // Hide button screen
             document.getElementById('button-screen').style.display = 'none';
@@ -344,7 +348,7 @@
             }
 
             // Create pulse circles
-            setInterval(() => {
+            pulseInterval = setInterval(() => {
                 createPulseCircle(vibesScreen);
             }, 1000);
 
@@ -405,10 +409,14 @@
             }
 
             showNextAffirmation();
-            setInterval(showNextAffirmation, 3000);
+            affirmationInterval = setInterval(showNextAffirmation, 3000);
         }
 
         function resetApp() {
+            // Clear intervals
+            if (pulseInterval) clearInterval(pulseInterval);
+            if (affirmationInterval) clearInterval(affirmationInterval);
+            
             // Clear vibes screen
             const vibesScreen = document.getElementById('vibes-screen');
             vibesScreen.style.display = 'none';
